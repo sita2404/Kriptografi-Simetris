@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SecureCRUD{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold">Data Mahasiswa</h3>
+        <p class="text-muted">
+            Manajemen data dengan enkripsi Stream XOR
+        </p>
+    </div>
+
+    <a href="/tambah" class="btn btn-primary">
+        + Tambah Mahasiswa
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama</th>
+                        <th>NIM</th>
+                        <th>Email</th>
+                        <th>Waktu Dibuat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for m in mahasiswa %}
+
+                    <tr>
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ m.nama }}</td>
+
+                        <td>{{ m.nim }}</td>
+
+                        <td>{{ m.email }}</td>
+
+                        <td>{{ m.created_at }}</td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a href="/edit/{{ m.id }}"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+
+                                <form action="/hapus/{{ m.id }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Hapus
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            Belum ada data mahasiswa.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-muted small">
+            Total data: {{ mahasiswa|length }} mahasiswa
+        </div>
+
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <strong>Informasi keamanan:</strong>
+    Data ditampilkan dalam bentuk plaintext setelah
+    melalui proses verifikasi dan dekripsi Stream XOR.
+    Database menyimpan ciphertext.
+</div>
+
+{% endblock %}
